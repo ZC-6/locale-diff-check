@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "locale-diff-check: offline localization QA for JSON catalogs"
+message: "If you use this software in a publication, please cite it as below."
+type: software
+version: 1.0.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/ZC-6/locale-diff-check"
+url: "https://github.com/ZC-6/locale-diff-check"
+keywords:
+  - localization
+  - internationalization
+  - translation quality
+  - static analysis
+  - developer tooling
+authors:
+  - name: "Locale Diff Check contributors"

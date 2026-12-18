@@ -1,0 +1,65 @@
+name: Bug report
+description: Report reproducible incorrect behavior in the checker, reports or documentation.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve locale-diff-check. Please use synthetic,
+        minimal catalogs and remove secrets or customer data before posting.
+        Report security vulnerabilities privately as described in SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: locale-diff-check version
+      description: Output of `locale-diff-check --version`.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version and installation method.
+      placeholder: "Ubuntu 24.04, Python 3.13.2, installed from v1.0.0 tag"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and configuration
+      description: Exact command, options, and the relevant TOML with sensitive values removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal catalog input
+      description: Smallest synthetic source and target JSON files that reproduce the problem.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the full error or report. Attach a file only if the report is too large for a code block.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened, and why? Link the relevant rule documentation if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Versions of related tools, frequency, or other details that may help.
+    validations:
+      required: false

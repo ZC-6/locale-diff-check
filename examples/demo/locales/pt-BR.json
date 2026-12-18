@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "Harbor Notes",
+    "tagline": "Notas que ficam com você."
+  },
+  "nav": {
+    "home": "Início",
+    "settings": "Configurações"
+  },
+  "account": {
+    "greeting": "Boas-vindas de volta, {name}!",
+    "unread_messages": "Você tem {{count}} mensagens não lidas.",
+    "sign_out": "Sair"
+  },
+  "onboarding": {
+    "intro": "Boas-vindas a bordo, {user}. Você tem {count, plural, one {# nova nota} other {# novas notas}} para revisar."
+  },
+  "help": {
+    "docs": "Leia a <b>documentação</b> para mais detalhes.",
+    "contact": "Fale com o suporte em %(email)s ou visite %(site)s."
+  },
+  "status": {
+    "offline": "Você está offline. As alterações são salvas localmente."
+  }
+}

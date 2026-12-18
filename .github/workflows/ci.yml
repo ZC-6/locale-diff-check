@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: Lint and formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install project and development tools
+        run: python -m pip install -e ".[dev]"
+
+      - name: Check lint rules
+        run: ruff check --output-format=github .
+
+      - name: Check formatting
+        run: ruff format --check .
+
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: ubuntu-latest
+            python: "3.14"
+          - os: windows-latest
+            python: "3.13"
+          - os: macos-latest
+            python: "3.13"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install project and development tools
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run tests with branch coverage
+        run: python -m coverage run --source=src/locale_diff_check -m pytest -q
+
+      - name: Report coverage
+        if: always()
+        run: |
+          python -m coverage report -m --skip-covered
+          python -m coverage xml -o coverage.xml
+
+      - name: Upload coverage XML
+        if: always() && hashFiles('coverage.xml') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ matrix.os }}-py${{ matrix.python }}
+          path: coverage.xml
+          if-no-files-found: warn
+
+  package:
+    name: Build and smoke-test package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install build and metadata tools
+        run: python -m pip install --upgrade build twine
+
+      - name: Build source distribution and wheel
+        run: python -m build
+
+      - name: Validate distribution metadata
+        run: python -m twine check dist/*
+
+      - name: Smoke-test installed wheel in a clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/verify-venv"
+          "$RUNNER_TEMP/verify-venv/bin/python" -m pip install --no-deps dist/*.whl
+          "$RUNNER_TEMP/verify-venv/bin/locale-diff-check" --version
+          "$RUNNER_TEMP/verify-venv/bin/locale-diff-check" \
+            --config examples/demo/locale-diff-check.toml \
+            --format json --output "$RUNNER_TEMP/demo-report.json"
+          REPORT="$RUNNER_TEMP/demo-report.json" "$RUNNER_TEMP/verify-venv/bin/python" -c "import json, os; r=json.load(open(os.environ['REPORT'], encoding='utf-8')); assert r['schemaVersion'] == 1; assert r['summary']['passed'] is True; assert r['summary']['errors'] == 0 and r['summary']['warnings'] == 1; print('Installed wheel smoke check passed')"
+
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-package
+          path: dist/*
+          if-no-files-found: error

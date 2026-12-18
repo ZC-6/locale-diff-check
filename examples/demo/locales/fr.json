@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Harbor Notes",
+    "tagline": "Des notes qui vous accompagnent."
+  },
+  "nav": {
+    "home": "Accueil",
+    "settings": "Paramètres",
+    "help": "Aide"
+  },
+  "account": {
+    "greeting": "Bon retour, {name} !",
+    "unread_messages": "Vous avez {{count}} messages non lus.",
+    "sign_out": "Se déconnecter"
+  },
+  "onboarding": {
+    "intro": "Bienvenue à bord, {user}. Vous avez {count, plural, one {# nouvelle note à consulter} other {# nouvelles notes à consulter}}."
+  },
+  "help": {
+    "docs": "Lisez la <b>documentation</b> pour plus de détails.",
+    "contact": "Contactez le support à %(email)s ou rendez-vous sur %(site)s."
+  },
+  "status": {
+    "offline": "Vous êtes hors ligne. Les modifications sont enregistrées localement."
+  }
+}

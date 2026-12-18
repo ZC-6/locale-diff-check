@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Harbor Notes",
+    "tagline": "あなたのそばに寄り添うノート。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "settings": "設定",
+    "help": "ヘルプ"
+  },
+  "account": {
+    "greeting": "おかえりなさい、{name}さん！",
+    "unread_messages": "未読メッセージが {{count}} 件あります。",
+    "sign_out": "サインアウト"
+  },
+  "onboarding": {
+    "intro": "ようこそ、{user}さん。確認が必要なノートが {count, plural, =0 {ありません} other {# 件あります}}。"
+  },
+  "help": {
+    "docs": "詳細は<b>ドキュメント</b>をご覧ください。",
+    "contact": "サポートに %(email)s までご連絡いただくか、%(site)s をご覧ください。"
+  },
+  "status": {
+    "offline": "オフラインです。変更はローカルに保存されます。"
+  }
+}

@@ -1,0 +1,50 @@
+name: Feature request
+description: Propose a new localization check, configuration option, report capability or workflow improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please focus on the localization problem to solve. locale-diff-check is
+        intentionally a zero-runtime-dependency JSON checker; proposals that fit
+        that scope or explain why it should change are most actionable.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What localization mistake or workflow gap is currently hard to catch?
+      placeholder: "Example: We want to catch ... in our ... workflow."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe inputs, expected output, severity and any new option. A small JSON/TOML example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing rules, workarounds or other tools you tried.
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Compatibility and scope
+      description: Is this opt-in, does it change existing results, and which formats or platforms are affected?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and the documented rule/configuration reference first.
+          required: true
+        - label: This is not a private security vulnerability report.
+          required: true

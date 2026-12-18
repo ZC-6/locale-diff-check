@@ -1,0 +1,28 @@
+# Example configuration for the Harbor Notes demo catalogs.
+# Run from the repository root:
+#   locale-diff-check --config examples/demo/locale-diff-check.toml
+
+schema = 1
+source = "locales/en.json"
+targets = ["locales/*.json"]
+exclude = ["locales/_*.json"]
+
+# The demo fails the run only on errors. Warnings are still printed and counted.
+fail_on = "error"
+
+[rules]
+# Surface copy that was left in English, without blocking a release by default.
+untranslated = "warning"
+# Enforce snake_case dotted keys as warnings.
+key-convention = "warning"
+
+[[ignore]]
+rule = "untranslated"
+key = "app.name"
+reason = "Harbor Notes is the product name and stays unchanged in every locale."
+
+[[ignore]]
+rule = "missing"
+locale = "pt-BR"
+key = "nav.help"
+reason = "Help center is not localized yet (tracked in I18N-142)."
